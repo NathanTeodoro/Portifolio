@@ -1,68 +1,36 @@
-const icon = document.getElementsByClassName("icon")
+const menuButton = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
 
-let ijs = document.querySelector(".a_javascript")
-let ihtml = document.querySelector(".a_html")
-let icss = document.querySelector(".a_css")
-let inode = document.querySelector(".a_node")
-let ipython = document.querySelector(".a_python")
-let iangular = document.querySelector(".a_angular")
-let itypescript = document.querySelector(".a_typescript")
-let iflask = document.querySelector(".a_flask")
-let imysql = document.querySelector(".a_mysql")
-let imongodb = document.querySelector(".a_mongodb")
+if (menuButton && nav) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+    menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+  });
 
-const hidediv = "hidediv";
-const showdiv = "showdiv";
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Abrir menu");
+    });
+  });
+}
 
-let a_js = icon[0];
-let a_typescript = icon[1]; 
-let a_angular = icon[2];
-let a_html = icon[3]; 
-let a_css = icon[4]; 
-let a_node = icon[5];
-let a_python = icon[6];
-let a_flask= icon[7];
-let a_mysql = icon[8];
-let a_mongodb = icon[9];
+const revealItems = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealItems.forEach((item) => observer.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add("visible"));
+}
 
-a_typescript.addEventListener('click', ()=>{
-    itypescript.classList.toggle(showdiv)
-});
-
-a_angular.addEventListener('click', ()=>{
-    iangular.classList.toggle(showdiv)
-});
-
-a_flask.addEventListener('click', ()=>{
-    iflask.classList.toggle(showdiv)
-});
-
-a_mysql.addEventListener('click', ()=>{
-    imysql.classList.toggle(showdiv)
-});
-
-a_mongodb.addEventListener('click', ()=>{
-    imongodb.classList.toggle(showdiv)
-});
-
-a_js.addEventListener('click', ()=>{
-    ijs.classList.toggle(showdiv)
-});
-
-
-a_html.addEventListener('click', ()=>{
-   ihtml.classList.toggle(showdiv)
-});
-
-a_css.addEventListener('click', ()=>{
-   icss.classList.toggle(showdiv)
-});
-
-a_node.addEventListener('click', ()=>{
-    inode.classList.toggle(showdiv)
-});
-
-a_python.addEventListener('click', ()=>{
-    inode.classList.toggle(showdiv)
-});
-
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();
